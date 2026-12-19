@@ -282,6 +282,13 @@ describe('editor setup', () => {
     expect(() => EditorState.create({ doc: rendered.text, extensions: ext })).not.toThrow();
     expect(Decoration.none.size).toBe(0);
   });
+
+  it('shows invisible characters in titles', async () => {
+    const { makeState } = await import('../../src/editor/setup');
+    const app = { numbers: 'off', active: 'tabs' } as never;
+    view = new EditorView({ parent: document.body, state: makeState(app, 'A\u200bB\u202eC', 0, []) });
+    expect(document.querySelectorAll('.cm-specialChar').length).toBeGreaterThan(0);
+  });
 });
 
 const FOLDED_DOC = ['/b1 Bar/', '    /b2 Work/', '        /b3 Jira', '        /b4 CI', '    /b5 Weather'].join('\n');
