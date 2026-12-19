@@ -1,7 +1,7 @@
 import { defaultKeymap, history, historyKeymap, insertTab } from '@codemirror/commands';
 import { indentUnit } from '@codemirror/language';
 import { Compartment, EditorSelection, EditorState, Prec, type Extension } from '@codemirror/state';
-import { EditorView, drawSelection, highlightActiveLine, keymap, lineNumbers, showPanel } from '@codemirror/view';
+import { EditorView, drawSelection, highlightActiveLine, highlightSpecialChars, keymap, lineNumbers, showPanel } from '@codemirror/view';
 import { getCM, vim } from '@replit/codemirror-vim';
 import { bookmarkContext } from './bookmarks/decorations';
 import { showMessage } from './dialogs';
@@ -76,6 +76,7 @@ export function makeState(app: EditorApp, text: string, cursor: number, own: Ext
       EditorState.tabSize.of(4),
       drawSelection(),
       highlightActiveLine(),
+      highlightSpecialChars(),
       Prec.highest(
         keymap.of([{ key: 'Tab', run: (v) => (getCM(v)?.state.vim?.insertMode ? insertTab(v) : false) }]),
       ),
